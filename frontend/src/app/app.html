@@ -1,0 +1,10 @@
+<main class="shell">
+  <h1>{{ title }}</h1>
+  <p class="tagline">Paste a job description, upload your resume, and practise for that exact interview.</p>
+
+  <p class="status" [attr.data-status]="backend()">
+    Backend: <strong>{{ backend() }}</strong>
+  </p>
+
+  <router-outlet />
+</main>
