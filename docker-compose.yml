@@ -1,0 +1,38 @@
+# Local development stack: `docker compose up --build`, then open http://localhost:4200
+name: loopready
+
+services:
+  mongodb:
+    # Atlas Local = MongoDB + the search engine (mongot), so vector search works on your laptop for free.
+    image: mongodb/mongodb-atlas-local:9.0
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+      - mongo-config:/data/configdb
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand({ ping: 1 }).ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  backend:
+    build: ./backend
+    environment:
+      MONGODB_URI: mongodb://mongodb:27017/loopready?directConnection=true
+    ports:
+      - "8080:8080"
+    depends_on:
+      mongodb:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+
+volumes:
+  mongo-data:
+  mongo-config:

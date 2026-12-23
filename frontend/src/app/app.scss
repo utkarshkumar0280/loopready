@@ -1,0 +1,18 @@
+.shell {
+  max-width: 40rem;
+  margin: 4rem auto;
+  padding: 0 1.5rem;
+  font-family: system-ui, sans-serif;
+}
+
+.tagline {
+  color: #555;
+}
+
+.status[data-status='UP'] strong {
+  color: #1a7f37;
+}
+
+.status[data-status='DOWN'] strong {
+  color: #c62828;
+}
